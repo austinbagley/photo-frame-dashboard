@@ -1,0 +1,25 @@
+/* Fallbacks for old Android WebViews (the DragonTouch eCalendar runs Chromium 74).
+   Flex-gap fallbacks (html.no-fgap ...) are generated at build time by vite.config.js and appended
+   below this file's rules; the check that sets html.no-fgap is in index.html. */
+
+/* aspect-ratio: Chromium 88 */
+@supports not (aspect-ratio: 1) {
+  .cam { height: 0; padding-top: 68.75%; } /* 16 / 11 */
+  .cam img { position: absolute; top: 0; left: 0; }
+}
+
+/* content-visibility: Chromium 85. Without it, hide inactive views the old way. */
+@supports not (content-visibility: hidden) {
+  .view:not(.is-active):not(.is-warming) { visibility: hidden; }
+}
+
+/* The fallback margin replaces a child's own margin: put back the 4px this one has (12px gap + 4px). */
+html.no-fgap .h-wx-top > .h-wx-meta { margin-left: 16px; }
+
+/* Set by js/fgap.js on out-of-flow siblings and on the first in-flow item after them. */
+html.no-fgap .fgap-skip, html.no-fgap .fgap-first { margin-top: 0 !important; margin-left: 0 !important; }
+
+/* A real <button> centres its content vertically even when it isn't a flex container; a div doesn't.
+   These have a fixed height and plain text/inline content. */
+.seg [role=button], .demo-grid [role=button] { display: inline-flex; align-items: center; justify-content: center; }
+.demo-grid [role=button] { display: flex; }

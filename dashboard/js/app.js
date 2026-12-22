@@ -223,7 +223,7 @@
     clearTimeout(toastTimer);
     var ms = opts.ms || 5000;
     var t = document.createElement('div');
-    t.className = 'toast' + (opts.tone ? ' toast--' + opts.tone : '');
+    t.className = 'toast' + (opts.tone ? ' toast--' + opts.tone : '') + (opts.undo ? '' : ' toast--plain');
     t.style.setProperty('--ms', ms + 'ms');
     t.innerHTML = (opts.icon ? App.icon(opts.icon, 26) : '') + '<span class="toast-msg">' + html + '</span>' +
       (opts.undo ? '<button class="toast-undo">' + App.icon('undo', 22) + 'Undo</button>' : '');

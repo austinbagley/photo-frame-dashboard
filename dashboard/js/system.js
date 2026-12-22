@@ -140,7 +140,7 @@
   function closeDemo() { $('#demo').classList.remove('is-open'); }
 
   function demoClick(e) {
-    var b = e.target.closest('button');
+    var b = e.target.closest('button, [role=button]');
     if (!b) { if (e.target === $('#demo')) closeDemo(); return; }
     if (b.hasAttribute('data-demo-close')) return closeDemo();
     if (b.dataset.time) {

@@ -20,8 +20,22 @@
   <link rel="stylesheet" href="css/views/control.css">
   <link rel="stylesheet" href="css/views/agents.css">
   <link rel="stylesheet" href="css/views/ambient.css">
+  <link rel="stylesheet" href="css/compat.css">
 </head>
 <body>
+  <script>
+    // Old WebViews (Chromium < 84) ignore `gap` on flex containers. Mark <html> so the generated
+    // fallbacks in compat.css apply. Add ?nofgap to the URL to preview them in a modern browser.
+    (function () {
+      var d = document, f = d.createElement('div');
+      f.style.cssText = 'display:flex;flex-direction:column;row-gap:1px;position:absolute;visibility:hidden';
+      f.appendChild(d.createElement('div')); f.appendChild(d.createElement('div'));
+      d.body.appendChild(f);
+      var ok = f.scrollHeight === 1;
+      d.body.removeChild(f);
+      if (!ok || /[?&]nofgap\b/.test(location.search)) d.documentElement.className += ' no-fgap';
+    })();
+  </script>
   <div class="stage" id="stage" data-mode="day">
     <nav class="rail" id="rail" aria-label="Sections">
       <button class="rail-item" data-go="home"><svg class="i" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>Today</span></button>

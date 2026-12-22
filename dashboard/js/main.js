@@ -1,4 +1,5 @@
 // Entry point. Order matters: each module attaches to the shared window.App.
+import './legacy-buttons.js';
 import './icons.js';
 import './data.js';
 import './app.js';
@@ -13,3 +14,4 @@ import './views/control.js';
 import './views/agents.js';
 import './views/ambient.js';
 import './diag.js';
+import './fgap.js';
